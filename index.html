@@ -1,63 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-<style>
-.pricing {
-width: 300px;
-margin: auto;
-background-color: #fff;
-box-shadow: 0 0 10px #ccc;
-padding: 10px;
-text-align: left;
-}
-
-.title {
-font-size: 22px;
-font-weight: bold;
-}
-
-.price {
-font-size: 18px;
-color: green;
-}
-
-.features {
-list-style: none;
-padding-left: 0;
-}
-
-.features li {
-padding: 4px;
-border-bottom: 1px solid #eee;
-}
-
-.btn {
-background: blue;
-color: white;
-padding: 10px 20px;
-border: none;
-margin-top: 10px;
-}
-
-.btn:hover {
-background: darkblue;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forfaits — Cartes produit</title>
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
-<div class="pricing">
-<h2 class="title">Forfait de base<h2>
-<p class="price">9,99 $/mois</p>
+  <header class="page-header">
+    <h1>Nos forfaits</h1>
+    <p>Choisissez l’offre adaptée à vos besoins.</p>
+  </header>
 
-<ul class="features">
-<li>1 Go de stockage</li>
-<li>Assistance de base</li>
-<li>Toutes les fonctionnalités principales</li>
-</ul>
+  <main id="cartes-container" class="cartes-grid" aria-label="Liste des forfaits"></main>
 
-<button class="btn">Démarrer l'essai</button>
-</div>
+  <script src="js/carte.js"></script>
+  <script>
+    const container = document.getElementById("cartes-container");
 
+    // Forfait d’origine (fonctionnalité conservée)
+    Carte({
+      titre: "Forfait de base",
+      prix: "9,99 $/mois",
+      caractéristiques: [
+        "1 Go de stockage",
+        "Assistance de base",
+        "Toutes les fonctionnalités principales",
+      ],
+      boutonLabel: "Démarrer l'essai",
+      onBoutonClick: () => alert("Essai démarré — Forfait de base"),
+    }).mount(container);
+
+    // Exemples réutilisables du composant
+    Carte({
+      titre: "iPhone 15",
+      prix: "999€",
+      caractéristiques: ["OLED", "128GB", "A16 Chip"],
+      boutonLabel: "Ajouter au panier",
+    }).mount(container);
+
+    Carte({
+      titre: "Forfait Pro",
+      prix: 19.99,
+      caractéristiques: [
+        "50 Go de stockage",
+        "Assistance prioritaire",
+        "API & intégrations",
+      ],
+      boutonLabel: "Choisir Pro",
+    }).mount(container);
+  </script>
 </body>
 </html>
